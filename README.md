@@ -308,16 +308,25 @@ python3 toki_tables.py results_toki/results.tsv results_toki
 
 ## Acknowledgements
 
-The experiments were run on the [Swiss National Supercomputing Centre (CSCS)](https://www.cscs.ch)'s systems. Thanks
-to CSCS for the compute.
+The experiments, speed tests and optimization iterations were run on the
+[Swiss National Supercomputing Centre (CSCS)](https://www.cscs.ch) systems and on the
+[EPFL RCP](https://www.epfl.ch/research/facilities/rcp/) cluster. Thanks to CSCS and EPFL RCP for the compute.
 
-## Update, 18 December 2026
+## December update
 
 The compact trainer on [`toki-compact`](https://github.com/nov3o/tokenizers/tree/toki-compact)
 ([`fc2f1ca1`](https://github.com/nov3o/tokenizers/commit/fc2f1ca1)) now uses 28% less peak memory: 9.4 → 6.8 GB on 1 GB
 of text (8 threads, vocab 131,072), with identical merges and about the same training time. It counts the initial pairs
 in rounds and frees the counting buffers afterwards, frees the occurrence lists of pairs that can no longer occur, and
 keeps short lists inline.
+
+The parity-aware trainers in [Pleias/baguettotron-tokenizer](https://github.com/Pleias/baguettotron-tokenizer) also
+got faster, with byte-identical merges (1 GB of text, 8 threads):
+
+| trainer | time | peak memory |
+|---|---|---|
+| #2501-based ([PR #6](https://github.com/Pleias/baguettotron-tokenizer/pull/6)) | 32.5 → 15.6 s | 4.2 → 4.0 GB |
+| compact ([PR #5](https://github.com/Pleias/baguettotron-tokenizer/pull/5)) | 111 → 62 s | 8.9 → 6.9 GB |
 
 ## History
 

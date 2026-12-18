@@ -311,6 +311,14 @@ python3 toki_tables.py results_toki/results.tsv results_toki
 The experiments were run on the [Swiss National Supercomputing Centre (CSCS)](https://www.cscs.ch)'s systems. Thanks
 to CSCS for the compute.
 
+## Update, 18 December 2026
+
+The compact trainer on [`toki-compact`](https://github.com/nov3o/tokenizers/tree/toki-compact)
+([`fc2f1ca1`](https://github.com/nov3o/tokenizers/commit/fc2f1ca1)) now uses 28% less peak memory: 9.4 → 6.8 GB on 1 GB
+of text (8 threads, vocab 131,072), with identical merges and about the same training time. It counts the initial pairs
+in rounds and frees the counting buffers afterwards, frees the occurrence lists of pairs that can no longer occur, and
+keeps short lists inline.
+
 ## History
 
 I started by implementing models and ML algorithms from scratch. At the same time I got very excited about

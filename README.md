@@ -322,12 +322,11 @@ keeps short lists inline.
 
 The plain trainers also got faster in a single small-scale experiment (1 GB of text, 8 threads, identical merges,
 same peak memory): the compact trainer splits its parallel merge into 4 chunks per thread and merges in parallel from
-1024 occurrences, and the #2501 trainer cuts its prepare work into 4 jobs per worker.
+1024 occurrences,.
 
 | trainer | time | peak memory |
 |---|---|---|
 | compact ([`toki-compact`](https://github.com/nov3o/tokenizers/tree/toki-compact), [#2541](https://github.com/huggingface/tokenizers/pull/2541)) | 18 → 15.9 s | 6.9 GB (after the 28% cut above) |
-| #2501 ([`main`](https://github.com/nov3o/tokenizers)) | 11.5 → 10.8 s | 3.3 GB |
 
 The parity-aware trainers in [Pleias/baguettotron-tokenizer](https://github.com/Pleias/baguettotron-tokenizer) also
 got faster, with byte-identical merges (1 GB of text, 8 threads):
